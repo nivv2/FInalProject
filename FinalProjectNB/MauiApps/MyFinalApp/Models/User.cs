@@ -1,4 +1,4 @@
-﻿namespace YourProjectName.Models;
+﻿namespace MyFinalApp.Models;
 
 using SQLite;
 
@@ -16,4 +16,7 @@ public class User
 
     [NotNull]
     public string Password { get; set; } = string.Empty;
+
+    [NotNull]
+    public bool IsAdmin { get; set; }
 }

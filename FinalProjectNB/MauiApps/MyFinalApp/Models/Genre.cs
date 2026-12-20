@@ -1,6 +1,6 @@
 ﻿using SQLite;
 
-namespace YourProjectName.Models;
+namespace MyFinalApp.Models;
 
 [Table("Genres")]
 public class Genre

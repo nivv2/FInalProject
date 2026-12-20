@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MyFinalApp.ViewModels
 {
-    internal class LoginViewModelcs
+    internal class RegisterViewModel
     {
     }
 }

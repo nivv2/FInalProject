@@ -3,6 +3,7 @@
     Username TEXT NOT NULL UNIQUE,
     Email TEXT NOT NULL UNIQUE,
     Password TEXT NOT NULL,
+    isAdmin BOOLEAN NOT NULL
 );
 
 CREATE TABLE Genres (
