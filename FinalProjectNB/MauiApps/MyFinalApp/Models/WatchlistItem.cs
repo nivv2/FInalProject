@@ -1,16 +1,21 @@
-﻿namespace YourProjectName.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using SQLite;
 
+namespace YourProjectName.Models;
+
+[Table("Watchlist")]
 public class WatchlistItem
 {
+    [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
 
-    public string Title { get; set; } = string.Empty;
+    [NotNull]
+    public string Status { get; set; }
 
-    public string Platform { get; set; } = string.Empty; // e.g. Netflix, Disney+
+    public int EpisodesWatched { get; set; }
 
-    public string Genre { get; set; } = string.Empty;
+    public int? Rating { get; set; }
 
-    public bool IsWatched { get; set; }
 
-    public string WatchedStatusText => IsWatched ? "Watched" :"Not Watched";
+
 }

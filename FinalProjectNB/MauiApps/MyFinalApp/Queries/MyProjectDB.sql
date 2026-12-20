@@ -1,0 +1,33 @@
+﻿CREATE TABLE Users (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username TEXT NOT NULL UNIQUE,
+    Email TEXT NOT NULL UNIQUE,
+    Password TEXT NOT NULL,
+);
+
+CREATE TABLE Genres (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Shows (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Title TEXT NOT NULL,
+    Description TEXT,
+    ImageUrl TEXT,
+    Platform TEXT,
+    TotalEpisodes INTEGER,
+    GenreId INTEGER,
+    FOREIGN KEY (GenreId) REFERENCES Genres(Id)
+);
+
+CREATE TABLE WatchlistItems (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    UserId INTEGER NOT NULL,
+    ShowId INTEGER NOT NULL,
+    Status TEXT NOT NULL,
+    EpisodesWatched INTEGER DEFAULT 0,
+    Rating INTEGER,
+    FOREIGN KEY (UserId) REFERENCES Users(Id),
+    FOREIGN KEY (ShowId) REFERENCES Shows(Id)
+);
